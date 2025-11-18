@@ -1,18 +1,34 @@
-# Hello, world!
-#
-# This is an example function named 'hello' 
-# which prints 'Hello, world!'.
-#
-# You can learn more about package authoring with RStudio at:
-#
-#   https://r-pkgs.org
-#
-# Some useful keyboard shortcuts for package authoring:
-#
-#   Install Package:           'Ctrl + Shift + B'
-#   Check Package:             'Ctrl + Shift + E'
-#   Test Package:              'Ctrl + Shift + T'
 
-hello <- function() {
-  print("Hello, world!")
+library(shiny)
+library(ggplot2)
+
+# Función que genera la gráfica de barras
+barplot_func <- function() {
+  datos <- data.frame(
+    categoria = c("A", "B", "C", "D"),
+    valores = c(10, 23, 15, 8)
+  )
+
+  ggplot(datos, aes(x = categoria, y = valores)) +
+    geom_bar(stat = "identity", fill = "tomato") +
+    theme_minimal() +
+    labs(title = "Gráfica de Barras",
+         x = "Categoría",
+         y = "Valor")
 }
+
+# Interfaz
+ui <- fluidPage(
+  titlePanel("Gráfica de Barras en Shiny"),
+  plotOutput("barplot")
+)
+
+# Servidor
+server <- function(input, output) {
+  output$barplot <- renderPlot({
+    barplot_func()
+  })
+}
+
+# Ejecutar la app
+shinyApp(ui = ui, server = server)
